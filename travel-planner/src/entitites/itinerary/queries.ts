@@ -11,3 +11,20 @@ export const useItinerary = (tripId: string) =>
         queryKey: itineraryKeys.byTrip(tripId),
         queryFn: ()=> itineraryRepository.findByTrip(tripId),
     });
+
+export const useCreateItem=(tripId: string)=>{
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (draft: ItineraryDraft) => itineraryRepository.create(draft),
+        onSuccess: () => qc.invalidateQueries({queryKey: itineraryKeys.byTrip(tripId)}),
+    });
+};
+
+export const useDeleteItem=(tripId: string)=>{
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => itineraryRepository.remove(id),
+        onSuccess: () => qc.invalidateQueries({queryKey: itineraryKeys.byTrip(tripId)}),
+    });
+};
+

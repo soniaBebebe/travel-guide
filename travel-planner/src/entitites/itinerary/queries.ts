@@ -3,7 +3,7 @@ import type{ItineraryDraft} from './model';
 import { itineraryRepository } from "./repository";
 
 export const itineraryKeys={
-    byTrip:( tripId: string) => ['trips', 'tripId', 'itinerary'] as const,
+    byTrip:( tripId: string) => ['trips', tripId, 'itinerary'] as const,
 };
 
 export const useItinerary = (tripId: string) =>
